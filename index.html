@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMEN DIGITAL — Diseñamos el futuro digital de tu empresa</title>
+  <meta name="description" content="Plataformas escalables, interfaces de alto nivel y arquitectura cloud diseñada para decisiones estratégicas. Construimos la ventaja competitiva de los líderes del mañana."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fb;
+      color: #191c1e;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 80px;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; font-family: 'Inter', sans-serif; }
+
+    :root {
+      --primary: #004ac6;
+      --primary-container: #2563eb;
+      --on-primary: #ffffff;
+      --secondary: #565e74;
+      --surface: #f7f9fb;
+      --surface-low: #f2f4f6;
+      --surface-container: #eceef0;
+      --surface-white: #ffffff;
+      --on-surface: #191c1e;
+      --on-surface-variant: #434655;
+      --outline: #737686;
+      --outline-variant: #c3c6d7;
+      --radius-sm: 0.25rem;
+      --radius: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --px-mobile: 20px;
+      --px-desktop: 40px;
+      --max-w: 1280px;
+      --shadow-card: 0 1px 4px rgba(15,23,42,0.04), 0 4px 20px rgba(15,23,42,0.06);
+      --shadow-hover: 0 8px 30px rgba(15,23,42,0.10);
+    }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--px-mobile); }
+    @media (min-width: 768px) { .container { padding: 0 var(--px-desktop); } }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    @keyframes marquee { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+    @keyframes floatCard { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+    .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      height:80px;
+      border-bottom:1px solid rgba(195,198,215,0.3);
+      background:rgba(247,249,251,0.85);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+    }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:100%; }
+    .nav-logo { font-size:20px; font-weight:800; letter-spacing:-0.04em; color:var(--primary); }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:15px; font-weight:500; color:var(--secondary); transition:color 0.2s; }
+    .nav-links a:hover { color:var(--primary); }
+    .nav-cta { background:var(--primary); color:#fff; font-size:14px; font-weight:600; padding:10px 24px; border-radius:var(--radius-md); transition:background 0.2s, transform 0.2s; }
+    .nav-cta:hover { background:var(--primary-container); transform:translateY(-1px); }
+    .nav-mobile-btn { display:none; background:none; color:var(--on-surface); }
+    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:#fff; border-bottom:1px solid var(--outline-variant); padding:24px var(--px-mobile); flex-direction:column; gap:20px; z-index:99; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-size:16px; font-weight:500; color:var(--on-surface); }
+    .mobile-menu .nav-cta { text-align:center; }
+    @media (max-width:767px) { .nav-links, nav .nav-cta { display:none; } .nav-mobile-btn { display:block; } }
+
+    /* HERO */
+    .hero { position:relative; padding:96px 0 80px; overflow:hidden; background-image:linear-gradient(to right,rgba(0,0,0,0.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,0.04) 1px,transparent 1px); background-size:24px 24px; }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg,rgba(255,255,255,0.7) 0%,rgba(247,249,251,0.9) 60%,#f7f9fb 100%); pointer-events:none; }
+    .hero-inner { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:9999px; background:rgba(0,74,198,0.1); color:var(--primary); font-size:12px; font-weight:600; letter-spacing:0.04em; margin-bottom:24px; animation:revealUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+    .badge-dot { width:8px; height:8px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+    .hero-title { font-size:56px; font-weight:700; line-height:1.08; letter-spacing:-0.025em; color:var(--on-surface); margin-bottom:24px; animation:revealUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+    .hero-title .accent { color:var(--primary); }
+    .hero-subtitle { font-size:18px; font-weight:400; line-height:1.65; color:var(--secondary); margin-bottom:36px; max-width:480px; animation:revealUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.35s both; }
+    .hero-actions { display:flex; gap:16px; flex-wrap:wrap; animation:revealUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.45s both; }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#fff; font-size:14px; font-weight:600; padding:14px 28px; border-radius:var(--radius-md); box-shadow:0 4px 20px rgba(0,74,198,0.25); transition:all 0.2s; }
+    .btn-primary:hover { background:var(--primary-container); transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,74,198,0.3); }
+    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--secondary); font-size:14px; font-weight:600; padding:14px 28px; border-radius:var(--radius-md); border:1px solid var(--outline-variant); transition:all 0.2s; }
+    .btn-secondary:hover { border-color:var(--outline); background:var(--surface-low); transform:translateY(-2px); }
+    .hero-visual { position:relative; animation:revealUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s both; }
+    .hero-glow { position:absolute; inset:-20px; background:radial-gradient(ellipse at 60% 40%,rgba(0,74,198,0.18) 0%,transparent 70%); border-radius:var(--radius-xl); filter:blur(30px); }
+    .hero-card { position:relative; z-index:2; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border:1px solid rgba(195,198,215,0.5); border-radius:var(--radius-xl); padding:16px; box-shadow:var(--shadow-card); }
+    .hero-card img { width:100%; height:380px; object-fit:cover; border-radius:var(--radius-lg); }
+    .stat-float { position:absolute; z-index:10; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border:1px solid rgba(195,198,215,0.5); border-radius:var(--radius-lg); padding:14px 18px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow-hover); }
+    .stat-float.bottom { bottom:-24px; left:-24px; animation:floatCard 4s ease-in-out infinite; }
+    .stat-float.top { top:-20px; right:-20px; animation:floatCard 5s ease-in-out 1.5s infinite; }
+    .stat-icon { width:40px; height:40px; border-radius:50%; background:rgba(0,74,198,0.1); display:flex; align-items:center; justify-content:center; color:var(--primary); flex-shrink:0; }
+    .stat-label { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--secondary); }
+    .stat-value { font-size:22px; font-weight:700; color:var(--on-surface); letter-spacing:-0.02em; }
+    @media (max-width:900px) { .hero-inner { grid-template-columns:1fr; } .hero-title { font-size:40px; } .stat-float.bottom { left:0; } .stat-float.top { right:0; } }
+    @media (max-width:480px) { .hero-title { font-size:32px; } .hero { padding:60px 0; } }
+
+    /* TRUSTED */
+    .trusted { padding:48px 0; border-top:1px solid var(--outline-variant); border-bottom:1px solid var(--outline-variant); background:#fff; overflow:hidden; }
+    .trusted-label { text-align:center; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--outline); margin-bottom:32px; }
+    .marquee-wrapper { overflow:hidden; position:relative; }
+    .marquee-wrapper::before,.marquee-wrapper::after { content:''; position:absolute; top:0; bottom:0; width:80px; z-index:2; }
+    .marquee-wrapper::before { left:0; background:linear-gradient(to right,#fff,transparent); }
+    .marquee-wrapper::after { right:0; background:linear-gradient(to left,#fff,transparent); }
+    .marquee-track { display:flex; gap:64px; width:max-content; animation:marquee 30s linear infinite; }
+    .marquee-track:hover { animation-play-state:paused; }
+    .company-logo { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700; color:var(--outline); letter-spacing:-0.02em; white-space:nowrap; transition:color 0.2s; }
+    .company-logo:hover { color:var(--primary); }
+    .company-icon { width:28px; height:28px; border-radius:6px; background:var(--surface-container); display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+    /* SECTION */
+    .section-eyebrow { display:inline-block; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--primary); margin-bottom:16px; }
+    .section-title { font-size:40px; font-weight:700; line-height:1.15; letter-spacing:-0.02em; color:var(--on-surface); margin-bottom:16px; }
+    .section-subtitle { font-size:17px; font-weight:400; line-height:1.65; color:var(--secondary); max-width:560px; }
+    .section-header { margin-bottom:64px; }
+    .section-header.centered { text-align:center; }
+    .section-header.centered .section-subtitle { margin:0 auto; }
+    @media (max-width:768px) { .section-title { font-size:28px; } }
+
+    /* SERVICES */
+    .services { padding:100px 0; }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .service-card { background:#fff; border:1px solid var(--outline-variant); border-radius:var(--radius-xl); padding:32px; transition:box-shadow 0.25s, transform 0.25s, border-color 0.25s; }
+    .service-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); border-color:rgba(0,74,198,0.2); }
+    .svc-icon { width:48px; height:48px; border-radius:var(--radius-md); background:rgba(0,74,198,0.08); display:flex; align-items:center; justify-content:center; color:var(--primary); margin-bottom:20px; }
+    .svc-name { font-size:18px; font-weight:700; color:var(--on-surface); margin-bottom:10px; letter-spacing:-0.01em; }
+    .svc-desc { font-size:15px; line-height:1.65; color:var(--secondary); }
+    .svc-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .tag { font-size:11px; font-weight:600; letter-spacing:0.04em; padding:4px 10px; border-radius:6px; background:var(--surface-low); color:var(--secondary); }
+    @media (max-width:900px) { .services-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:580px) { .services-grid { grid-template-columns:1fr; } }
+
+    /* STATS */
+    .stats-band { background:var(--on-surface); padding:80px 0; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; text-align:center; }
+    .stat-big-val { font-size:52px; font-weight:800; letter-spacing:-0.03em; background:linear-gradient(135deg,#fff 0%,#b4c5ff 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:8px; }
+    .stat-big-lbl { font-size:14px; font-weight:500; color:rgba(255,255,255,0.6); }
+    @media (max-width:768px) { .stats-grid { grid-template-columns:repeat(2,1fr); gap:32px; } .stat-big-val { font-size:40px; } }
+
+    /* PROCESS */
+    .process { padding:100px 0; background:var(--surface-low); }
+    .process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+    .process-steps::before { content:''; position:absolute; top:28px; left:10%; right:10%; height:2px; background:linear-gradient(to right,var(--outline-variant),var(--primary),var(--outline-variant)); opacity:0.4; }
+    .proc-step { padding:0 16px; text-align:center; }
+    .step-num { width:56px; height:56px; border-radius:50%; background:#fff; border:2px solid var(--outline-variant); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:var(--primary); margin:0 auto 20px; position:relative; z-index:2; transition:background 0.25s, border-color 0.25s, color 0.25s; }
+    .proc-step:hover .step-num { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .step-title { font-size:16px; font-weight:700; color:var(--on-surface); margin-bottom:8px; }
+    .step-desc { font-size:14px; line-height:1.6; color:var(--secondary); }
+    @media (max-width:768px) { .process-steps { grid-template-columns:repeat(2,1fr); gap:40px; } .process-steps::before { display:none; } }
+    @media (max-width:480px) { .process-steps { grid-template-columns:1fr; } }
+
+    /* CASES */
+    .cases { padding:100px 0; }
+    .cases-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .case-card { background:#fff; border:1px solid var(--outline-variant); border-radius:var(--radius-xl); overflow:hidden; transition:box-shadow 0.25s, transform 0.25s; }
+    .case-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); }
+    .case-img { position:relative; overflow:hidden; height:200px; }
+    .case-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+    .case-card:hover .case-img img { transform:scale(1.04); }
+    .case-badge { position:absolute; top:12px; left:12px; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:4px 10px; border-radius:6px; background:rgba(0,0,0,0.55); color:#fff; backdrop-filter:blur(6px); }
+    .case-body { padding:24px; }
+    .case-client { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--primary); margin-bottom:8px; }
+    .case-title { font-size:17px; font-weight:700; color:var(--on-surface); margin-bottom:10px; letter-spacing:-0.01em; }
+    .case-desc { font-size:14px; line-height:1.6; color:var(--secondary); margin-bottom:20px; }
+    .case-results { display:flex; gap:20px; }
+    .case-metric-val { font-size:20px; font-weight:800; color:var(--primary); letter-spacing:-0.02em; }
+    .case-metric-lbl { font-size:11px; font-weight:500; color:var(--secondary); margin-top:2px; }
+    @media (max-width:900px) { .cases-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:580px) { .cases-grid { grid-template-columns:1fr; } }
+
+    /* TESTIMONIALS */
+    .testimonials { padding:100px 0; }
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .test-card { background:#fff; border:1px solid var(--outline-variant); border-radius:var(--radius-xl); padding:28px; transition:box-shadow 0.25s, transform 0.25s; }
+    .test-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-3px); }
+    .stars { color:#fbbf24; font-size:16px; margin-bottom:16px; letter-spacing:2px; }
+    .test-text { font-size:15px; line-height:1.7; color:var(--on-surface-variant); margin-bottom:20px; font-style:italic; }
+    .test-author { display:flex; align-items:center; gap:12px; }
+    .avatar { width:40px; height:40px; border-radius:50%; background:rgba(0,74,198,0.1); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:var(--primary); flex-shrink:0; }
+    .author-name { font-size:14px; font-weight:700; color:var(--on-surface); }
+    .author-role { font-size:12px; color:var(--secondary); margin-top:2px; }
+    @media (max-width:900px) { .test-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:580px) { .test-grid { grid-template-columns:1fr; } }
+
+    /* PRICING */
+    .pricing { padding:100px 0; background:var(--surface-low); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; align-items:start; }
+    .price-card { background:#fff; border:1px solid var(--outline-variant); border-radius:var(--radius-xl); padding:36px; position:relative; transition:box-shadow 0.25s, transform 0.25s; }
+    .price-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-4px); }
+    .price-card.featured { background:var(--primary); border-color:var(--primary); transform:scale(1.04); }
+    .price-card.featured:hover { transform:scale(1.04) translateY(-4px); }
+    .feat-badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#fbbf24; color:#78350f; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:4px 14px; border-radius:9999px; }
+    .plan-name { font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--secondary); margin-bottom:12px; }
+    .price-card.featured .plan-name { color:rgba(255,255,255,0.7); }
+    .plan-price { font-size:48px; font-weight:800; letter-spacing:-0.03em; color:var(--on-surface); margin-bottom:4px; }
+    .price-card.featured .plan-price { color:#fff; }
+    .plan-price sup { font-size:24px; vertical-align:super; font-weight:600; }
+    .plan-per { font-size:13px; color:var(--secondary); margin-bottom:24px; }
+    .price-card.featured .plan-per { color:rgba(255,255,255,0.65); }
+    .plan-divider { height:1px; background:var(--outline-variant); margin:24px 0; }
+    .price-card.featured .plan-divider { background:rgba(255,255,255,0.2); }
+    .plan-feats { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+    .plan-feat { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--on-surface); }
+    .price-card.featured .plan-feat { color:rgba(255,255,255,0.9); }
+    .feat-check { color:var(--primary); flex-shrink:0; }
+    .price-card.featured .feat-check { color:rgba(255,255,255,0.7); }
+    .plan-btn { width:100%; padding:13px; border-radius:var(--radius-md); font-size:14px; font-weight:600; text-align:center; display:block; transition:all 0.2s; }
+    .plan-btn-default { background:var(--surface-low); color:var(--primary); border:1px solid var(--outline-variant); }
+    .plan-btn-default:hover { background:var(--surface-container); }
+    .plan-btn-feat { background:#fff; color:var(--primary); }
+    .plan-btn-feat:hover { background:#eeefff; }
+    @media (max-width:900px) { .pricing-grid { grid-template-columns:1fr; } .price-card.featured { transform:none; } .price-card.featured:hover { transform:translateY(-4px); } }
+
+    /* CTA */
+    .cta-section { padding:100px 0; }
+    .cta-inner { background:var(--on-surface); border-radius:var(--radius-xl); padding:80px 64px; text-align:center; position:relative; overflow:hidden; }
+    .cta-glow { position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(0,74,198,0.4) 0%,transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); filter:blur(60px); pointer-events:none; }
+    .cta-inner h2 { font-size:44px; font-weight:800; letter-spacing:-0.025em; color:#fff; margin-bottom:16px; position:relative; z-index:2; }
+    .cta-inner p { font-size:17px; color:rgba(255,255,255,0.65); margin-bottom:36px; position:relative; z-index:2; max-width:500px; margin-left:auto; margin-right:auto; }
+    .cta-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative; z-index:2; }
+    .btn-cta-primary { display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#fff; font-size:15px; font-weight:600; padding:15px 32px; border-radius:var(--radius-md); box-shadow:0 4px 24px rgba(0,74,198,0.4); transition:all 0.2s; }
+    .btn-cta-primary:hover { background:var(--primary-container); transform:translateY(-2px); }
+    .btn-cta-ghost { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.9); font-size:15px; font-weight:600; padding:15px 32px; border-radius:var(--radius-md); border:1px solid rgba(255,255,255,0.15); transition:all 0.2s; }
+    .btn-cta-ghost:hover { background:rgba(255,255,255,0.14); }
+    @media (max-width:768px) { .cta-inner { padding:48px 24px; } .cta-inner h2 { font-size:30px; } }
+
+    /* FOOTER */
+    footer { background:#fff; border-top:1px solid var(--outline-variant); padding:72px 0 0; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; padding-bottom:48px; }
+    .footer-brand { font-size:20px; font-weight:800; letter-spacing:-0.04em; color:var(--primary); margin-bottom:12px; }
+    .footer-desc { font-size:14px; line-height:1.7; color:var(--secondary); max-width:260px; }
+    .footer-col-title { font-size:13px; font-weight:700; color:var(--on-surface); margin-bottom:16px; }
+    .footer-links { display:flex; flex-direction:column; gap:10px; }
+    .footer-links a { font-size:14px; color:var(--secondary); transition:color 0.2s; }
+    .footer-links a:hover { color:var(--primary); }
+    .footer-bottom { border-top:1px solid var(--outline-variant); padding:20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .footer-copy { font-size:13px; color:var(--secondary); }
+    .footer-icons { display:flex; gap:16px; }
+    .footer-icons .material-symbols-outlined { font-size:20px; color:var(--secondary); cursor:pointer; transition:color 0.2s; }
+    .footer-icons .material-symbols-outlined:hover { color:var(--primary); }
+    @media (max-width:900px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .footer-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">LUMEN DIGITAL</div>
+    <ul class="nav-links">
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#casos">Casos de Éxito</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+    </ul>
+    <button class="nav-cta" id="nav-cta-btn">Probar Gratis</button>
+    <button class="nav-mobile-btn" id="mobile-toggle" aria-label="Menú">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#soluciones">Soluciones</a>
+  <a href="#casos">Casos de Éxito</a>
+  <a href="#precios">Precios</a>
+  <a href="#nosotros">Nosotros</a>
+  <button class="nav-cta">Probar Gratis</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Presentando Lumen V2.0
+          <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
+        </div>
+        <h1 class="hero-title">
+          Diseñamos el <span class="accent">futuro digital</span><br/>de tu empresa con<br/>precisión quirúrgica
+        </h1>
+        <p class="hero-subtitle">
+          Plataformas escalables, interfaces de alto nivel y arquitectura cloud diseñada para decisiones estratégicas. Construimos la ventaja competitiva de los líderes del mañana.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-cta-btn">
+            Iniciar Proyecto
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </button>
+          <button class="btn-secondary" id="hero-demo-btn">
+            <span class="material-symbols-outlined" style="font-size:18px">play_circle</span>
+            Ver Video Demo
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-card">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRmRe6oBYIrYJLzZbEcLyBzYgBcBzV3-UcMMtFdRXTOQrpKhBYE7Y0rpk1Dj4sXHKLfHm74K7vnfh-4cQepAJk7SKTSa-lMB-Lk0a-FN8bgG1LbZbBcpb5AXSr3jaov2MMzm8PHCqftYeEeXAUKWVf2MGQ_Q8Rsjgc32tI-5Rg5kwxBwuyDomZeftIaWXjQLiqO7Cc9uhJ9ralH7t9T9WgWUvoVl20wQU0t_h9d0GesmVjSnYIrgfnD7XSHn7fQ4JW0brPXl5kPuI" alt="Dashboard SaaS analytics de Lumen Digital"/>
+        </div>
+        <div class="stat-float bottom">
+          <div class="stat-icon"><span class="material-symbols-outlined">trending_up</span></div>
+          <div>
+            <div class="stat-label">Crecimiento</div>
+            <div class="stat-value">+124%</div>
+          </div>
+        </div>
+        <div class="stat-float top">
+          <div class="stat-icon" style="width:36px;height:36px;"><span class="material-symbols-outlined" style="font-size:18px">verified</span></div>
+          <div>
+            <div class="stat-label" style="font-size:10px">Uptime</div>
+            <div class="stat-value" style="font-size:18px">99.98%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TRUSTED BY -->
+<section class="trusted">
+  <div class="trusted-label">Con la confianza de más de 400 empresas líderes</div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <div class="company-logo"><div class="company-icon">🏦</div>Banco Meridional</div>
+      <div class="company-logo"><div class="company-icon">🚀</div>OrbitTech</div>
+      <div class="company-logo"><div class="company-icon">🌿</div>VerdaGroup</div>
+      <div class="company-logo"><div class="company-icon">🔬</div>NeuraLabs</div>
+      <div class="company-logo"><div class="company-icon">🏗️</div>Construmax</div>
+      <div class="company-logo"><div class="company-icon">⚡</div>Voltrix Energy</div>
+      <div class="company-logo"><div class="company-icon">📡</div>SkyLink</div>
+      <div class="company-logo"><div class="company-icon">🛒</div>ComercePlus</div>
+      <div class="company-logo"><div class="company-icon">🏦</div>Banco Meridional</div>
+      <div class="company-logo"><div class="company-icon">🚀</div>OrbitTech</div>
+      <div class="company-logo"><div class="company-icon">🌿</div>VerdaGroup</div>
+      <div class="company-logo"><div class="company-icon">🔬</div>NeuraLabs</div>
+      <div class="company-logo"><div class="company-icon">🏗️</div>Construmax</div>
+      <div class="company-logo"><div class="company-icon">⚡</div>Voltrix Energy</div>
+      <div class="company-logo"><div class="company-icon">📡</div>SkyLink</div>
+      <div class="company-logo"><div class="company-icon">🛒</div>ComercePlus</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="soluciones">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow reveal">Soluciones</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">Ingeniería de software que<br/>mueve a las empresas</h2>
+      <p class="section-subtitle reveal" style="transition-delay:.2s">Combinamos arquitectura de vanguardia con diseño centrado en el usuario para construir productos que escalan sin fricción.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:.05s">
+        <div class="svc-icon"><span class="material-symbols-outlined">dashboard</span></div>
+        <div class="svc-name">Plataformas SaaS</div>
+        <p class="svc-desc">Diseño y desarrollo de plataformas cloud-native con arquitectura de microservicios y alta disponibilidad global.</p>
+        <div class="svc-tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Kubernetes</span></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <div class="svc-icon"><span class="material-symbols-outlined">brush</span></div>
+        <div class="svc-name">Diseño de Producto</div>
+        <p class="svc-desc">Sistemas de diseño cohesivos, prototipado de alta fidelidad y research de usuarios para interfaces que convierten.</p>
+        <div class="svc-tags"><span class="tag">Figma</span><span class="tag">Design System</span><span class="tag">UX Research</span></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.15s">
+        <div class="svc-icon"><span class="material-symbols-outlined">api</span></div>
+        <div class="svc-name">APIs &amp; Integraciones</div>
+        <p class="svc-desc">Arquitectura de APIs RESTful y GraphQL, integraciones con ERPs, CRMs y plataformas de terceros.</p>
+        <div class="svc-tags"><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">Webhooks</span></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <div class="svc-icon"><span class="material-symbols-outlined">analytics</span></div>
+        <div class="svc-name">Business Intelligence</div>
+        <p class="svc-desc">Dashboards ejecutivos en tiempo real, data pipelines y modelos de ML para decisiones basadas en datos.</p>
+        <div class="svc-tags"><span class="tag">Python</span><span class="tag">dbt</span><span class="tag">Looker</span></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.25s">
+        <div class="svc-icon"><span class="material-symbols-outlined">security</span></div>
+        <div class="svc-name">Seguridad &amp; Compliance</div>
+        <p class="svc-desc">Auditorías de seguridad, implementación de SOC2, ISO 27001 y GDPR para empresas de alto riesgo regulatorio.</p>
+        <div class="svc-tags"><span class="tag">SOC2</span><span class="tag">ISO 27001</span><span class="tag">Pentest</span></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <div class="svc-icon"><span class="material-symbols-outlined">rocket_launch</span></div>
+        <div class="svc-name">Consultoría Estratégica</div>
+        <p class="svc-desc">Hoja de ruta tecnológica, due diligence técnico para inversores y asesoría CTO-as-a-service para founders.</p>
+        <div class="svc-tags"><span class="tag">Tech Strategy</span><span class="tag">Due Diligence</span><span class="tag">CTO-as-Service</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal" style="transition-delay:.05s"><div class="stat-big-val">400+</div><div class="stat-big-lbl">Empresas servidas</div></div>
+      <div class="reveal" style="transition-delay:.1s"><div class="stat-big-val">98%</div><div class="stat-big-lbl">Satisfacción del cliente</div></div>
+      <div class="reveal" style="transition-delay:.15s"><div class="stat-big-val">12x</div><div class="stat-big-lbl">ROI promedio entregado</div></div>
+      <div class="reveal" style="transition-delay:.2s"><div class="stat-big-val">60d</div><div class="stat-big-lbl">Time-to-market promedio</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="nosotros">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-eyebrow reveal">Metodología</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">Del concepto al lanzamiento<br/>en 4 sprints</h2>
+      <p class="section-subtitle reveal" style="transition-delay:.2s;margin:0 auto">Una metodología battle-tested que minimiza el riesgo y maximiza la velocidad de entrega.</p>
+    </div>
+    <div class="process-steps">
+      <div class="proc-step reveal" style="transition-delay:.05s">
+        <div class="step-num">01</div>
+        <div class="step-title">Diagnóstico</div>
+        <p class="step-desc">Inmersión profunda en el negocio, usuarios y arquitectura existente para definir el norte técnico.</p>
+      </div>
+      <div class="proc-step reveal" style="transition-delay:.1s">
+        <div class="step-num">02</div>
+        <div class="step-title">Diseño</div>
+        <p class="step-desc">Prototipado iterativo, sistema de diseño y arquitectura de software validada con stakeholders clave.</p>
+      </div>
+      <div class="proc-step reveal" style="transition-delay:.15s">
+        <div class="step-num">03</div>
+        <div class="step-title">Construcción</div>
+        <p class="step-desc">Desarrollo ágil en sprints de 2 semanas con entregas continuas y demos semanales al cliente.</p>
+      </div>
+      <div class="proc-step reveal" style="transition-delay:.2s">
+        <div class="step-num">04</div>
+        <div class="step-title">Lanzamiento</div>
+        <p class="step-desc">Despliegue en producción, monitoreo 24/7 y transferencia de conocimiento al equipo interno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="casos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow reveal">Casos de Éxito</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">Resultados que hablan<br/>por sí mismos</h2>
+      <p class="section-subtitle reveal" style="transition-delay:.2s">Historias reales de empresas que transformaron su operación con Lumen Digital.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal" style="transition-delay:.05s">
+        <div class="case-img">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Plataforma de analytics financiero"/>
+          <span class="case-badge">Fintech</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Banco Meridional</div>
+          <div class="case-title">Plataforma de onboarding digital para 2M de clientes</div>
+          <p class="case-desc">Rediseño completo del proceso de alta de clientes, reduciendo el tiempo de 14 días a 8 minutos.</p>
+          <div class="case-results">
+            <div><div class="case-metric-val">98x</div><div class="case-metric-lbl">Más rápido</div></div>
+            <div><div class="case-metric-val">+34%</div><div class="case-metric-lbl">Conversión</div></div>
+            <div><div class="case-metric-val">€2.1M</div><div class="case-metric-lbl">Ahorro anual</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card reveal" style="transition-delay:.1s">
+        <div class="case-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Data analytics hospitalario"/>
+          <span class="case-badge">HealthTech</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">NeuraLabs</div>
+          <div class="case-title">Sistema de BI clínico para hospitales de 3 países</div>
+          <p class="case-desc">Plataforma de analítica unificada que integra 12 fuentes de datos hospitalarios en tiempo real.</p>
+          <div class="case-results">
+            <div><div class="case-metric-val">12x</div><div class="case-metric-lbl">Más datos</div></div>
+            <div><div class="case-metric-val">99.9%</div><div class="case-metric-lbl">Uptime</div></div>
+            <div><div class="case-metric-val">-60%</div><div class="case-metric-lbl">Decisión</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card reveal" style="transition-delay:.15s">
+        <div class="case-img">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80" alt="E-commerce de alta escala"/>
+          <span class="case-badge">E-Commerce</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">ComercePlus</div>
+          <div class="case-title">Plataforma e-commerce de ultra-escala para Black Friday</div>
+          <p class="case-desc">Arquitectura capaz de soportar 850K transacciones/hora durante el pico máximo de ventas.</p>
+          <div class="case-results">
+            <div><div class="case-metric-val">850K</div><div class="case-metric-lbl">Tx/hora</div></div>
+            <div><div class="case-metric-val">0</div><div class="case-metric-lbl">Caídas</div></div>
+            <div><div class="case-metric-val">+218%</div><div class="case-metric-lbl">Ventas</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-eyebrow reveal">Testimonios</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal" style="transition-delay:.05s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Lumen Digital entregó en 60 días lo que otras agencias estimaban en 8 meses. La calidad del código y el diseño superaron todas nuestras expectativas."</p>
+        <div class="test-author">
+          <div class="avatar">AM</div>
+          <div><div class="author-name">Alejandro Mora</div><div class="author-role">CEO, Banco Meridional</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.1s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Su equipo tiene una capacidad poco común para entender el negocio y traducirlo en arquitectura técnica. Son socios estratégicos, no simples proveedores."</p>
+        <div class="test-author">
+          <div class="avatar">LP</div>
+          <div><div class="author-name">Laura Pineda</div><div class="author-role">CTO, NeuraLabs</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.15s">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"El Black Friday del año pasado fue el primero en nuestra historia donde el sistema no falló ni una sola vez. El ROI de trabajar con Lumen es incontestable."</p>
+        <div class="test-author">
+          <div class="avatar">RV</div>
+          <div><div class="author-name">Roberto Vásquez</div><div class="author-role">VP Tecnología, ComercePlus</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="precios">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-eyebrow reveal">Precios</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">Inversión transparente,<br/>valor exponencial</h2>
+      <p class="section-subtitle reveal" style="transition-delay:.2s;margin:0 auto">Sin sorpresas, sin costos ocultos. Elige el plan que se adapta al momento de tu empresa.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal" style="transition-delay:.05s">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><sup>€</sup>4.900</div>
+        <div class="plan-per">por proyecto / pago único</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Hasta 8 pantallas / vistas</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Diseño UI/UX completo</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Desarrollo frontend</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>1 ronda de revisiones</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Soporte 30 días post-entrega</li>
+        </ul>
+        <button class="plan-btn plan-btn-default" id="plan-starter-btn">Comenzar ahora</button>
+      </div>
+      <div class="price-card featured reveal" style="transition-delay:.1s">
+        <div class="feat-badge">Más Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price"><sup>€</sup>14.900</div>
+        <div class="plan-per">por proyecto / pago único</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Hasta 30 pantallas / vistas</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Full-stack: frontend + backend</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Integraciones (hasta 5)</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>CI/CD + despliegue cloud</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>3 rondas de revisiones</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Soporte prioritario 90 días</li>
+        </ul>
+        <button class="plan-btn plan-btn-feat" id="plan-growth-btn">Comenzar ahora</button>
+      </div>
+      <div class="price-card reveal" style="transition-delay:.15s">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-per">Retainer mensual o proyecto</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Alcance ilimitado</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Equipo dedicado 100%</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>CTO fraccionario incluido</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Arquitectura de sistemas</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>SLA y soporte 24/7</li>
+          <li class="plan-feat"><span class="material-symbols-outlined feat-check" style="font-size:18px">check_circle</span>Formación del equipo interno</li>
+        </ul>
+        <button class="plan-btn plan-btn-default" id="plan-enterprise-btn">Hablar con ventas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="cta-glow"></div>
+      <h2>¿Listo para construir el<br/>siguiente líder del mercado?</h2>
+      <p>Agenda una llamada de diagnóstico gratuita de 30 minutos con nuestro equipo. Sin compromisos, solo claridad.</p>
+      <div class="cta-actions">
+        <button class="btn-cta-primary" id="cta-schedule-btn">
+          Agendar Diagnóstico Gratis
+          <span class="material-symbols-outlined" style="font-size:18px">calendar_today</span>
+        </button>
+        <button class="btn-cta-ghost" id="cta-contact-btn">
+          <span class="material-symbols-outlined" style="font-size:18px">mail</span>
+          Enviar Propuesta
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">LUMEN DIGITAL</div>
+        <p class="footer-desc">Precisión quirúrgica en ingeniería de software para empresas que no se conforman con el promedio.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Producto</div>
+        <div class="footer-links">
+          <a href="#">Características</a>
+          <a href="#">Seguridad</a>
+          <a href="#precios">Precios</a>
+          <a href="#">Changelog</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Empresa</div>
+        <div class="footer-links">
+          <a href="#">Nosotros</a>
+          <a href="#">Carreras</a>
+          <a href="#">Blog</a>
+          <a href="#">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Recursos</div>
+        <div class="footer-links">
+          <a href="#">Documentación</a>
+          <a href="#casos">Casos de Éxito</a>
+          <a href="#">Privacidad</a>
+          <a href="#">Legal</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 LUMEN DIGITAL. Todos los derechos reservados.</div>
+      <div class="footer-icons">
+        <span class="material-symbols-outlined">language</span>
+        <span class="material-symbols-outlined">share</span>
+        <span class="material-symbols-outlined">alternate_email</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    toggle.querySelector('.material-symbols-outlined').textContent =
+      menu.classList.contains('open') ? 'close' : 'menu';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.querySelector('.material-symbols-outlined').textContent = 'menu';
+  }));
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
